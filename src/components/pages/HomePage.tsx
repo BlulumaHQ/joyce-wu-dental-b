@@ -7,6 +7,7 @@ import { ContactSection, FaqList, SectionHeading, Testimonials } from "@/compone
 import { cn } from "@/lib/utils";
 import { DentalServiceFinder } from "@/components/site/DentalServiceFinder";
 import { FirstVisitJourney } from "@/components/site/FirstVisitJourney";
+import { HomeHero } from "@/components/site/HomeHero";
 
 const C = {
   en: {
@@ -95,32 +96,7 @@ export function HomePage({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <section className="bg-background py-14 md:py-20">
-        <div className="container-page grid items-center gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
-          <div className="fade-up">
-            <p className="eyebrow">{c.heroEyebrow}</p>
-            <h1 className="page-heading mt-6 text-primary">{m.h1.split("Kerrisdale").map((part, i) => <span key={i}>{i > 0 && <em className="font-medium text-champagne-ink">Kerrisdale</em>}{part}</span>)}</h1>
-            <p className="mt-6 max-w-xl text-muted-foreground">{m.intro}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link to={routeTo("contact", lang)} hash="inquiry" className={buttonStyles({ size: "lg" })}>{ui.request}<ArrowUpRight aria-hidden className="size-4" /></Link>
-              <Link to={routeTo("home", lang)} hash="services" className={buttonStyles({ variant: "outline", size: "lg" })}>{ui.explore}</Link>
-            </div>
-            <dl className="mt-10 grid grid-cols-3 gap-4 border-b border-border pb-6">
-              <div><dt className="font-display text-[30px] leading-tight text-primary">4</dt><dd className="mt-1 text-[13px] text-muted-foreground">{lang === "en" ? "dentists, one clinic" : "位牙醫，同一診所"}</dd></div>
-              <div><dt className="font-display text-[30px] leading-tight text-primary">{lang === "en" ? "Sat" : "週六"}</dt><dd className="mt-1 text-[13px] text-muted-foreground">{lang === "en" ? "appointments available" : "提供看診預約"}</dd></div>
-              <div><dt className="font-display text-[30px] leading-tight text-primary">CDCP</dt><dd className="mt-1 text-[13px] text-muted-foreground">{lang === "en" ? "& most insurance plans" : "及大多數保險計劃"}</dd></div>
-            </dl>
-          </div>
-          <div className="relative mx-auto w-full max-w-[470px] pb-8 pr-[22px] lg:pb-0">
-            <div aria-hidden className="hero-arch absolute inset-y-0 left-[22px] right-0 border border-champagne" />
-            <img src="/images/clinic-reception-front-desk.webp" alt={lang === "en" ? "Reception desk at Dr. Joyce Wu Dental Kerrisdale" : "Dr. Joyce Wu Dental Kerrisdale 診所接待處"} width={1440} height={1092} fetchPriority="high" className="hero-arch relative w-full object-cover" />
-            <div className="absolute bottom-0 left-0 flex max-w-[95%] items-center gap-3 rounded-2xl border bg-background p-4 shadow-soft lg:-left-8 lg:bottom-7">
-              <img src="/images/jwd-logo-mark.svg" alt="" width={48} height={48} className="size-12 shrink-0" />
-              <div><p className="font-display text-2xl font-semibold text-primary">{lang === "en" ? "Open Saturdays" : "星期六營業"}</p><p className="text-xs text-muted-foreground">{HOURS.find(h => h.schema === "Saturday")?.label[lang]} · {lang === "en" ? "Closed Wed & Sun" : "星期三、日休息"}</p></div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeHero lang={lang} />
 
       {/* Intro */}
       <section className="section-space bg-primary text-on-dark">

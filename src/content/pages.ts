@@ -697,3 +697,80 @@ export const CDCP_DETAILS = {
     },
   },
 };
+
+// Homepage hero (editorial cover). Slide 1 restates META.home h1; facts restate the source site only.
+export type HeroCta = { label: string; page: PageKey; hash?: string } | { label: string; tel: true };
+export type HeroCover = { no: string; topic: string; masthead: string; line: string; caption: string; primary: HeroCta; secondary: HeroCta };
+
+export const HOME_HERO: Record<Lang, { kicker: string; h1: [string, string]; issue: string; slides: HeroCover[] }> = {
+  en: {
+    kicker: "Dr. Joyce Wu Dental · Kerrisdale",
+    h1: ["Thoughtful dental care in the heart of", "Kerrisdale."],
+    issue: "5763 Balsam St · Vancouver",
+    slides: [
+      {
+        no: "No. 02", topic: "The Room", masthead: "Calm.",
+        line: "A bright, quiet office on Balsam Street, in the heart of Kerrisdale.",
+        caption: "Pictured — our patient waiting area",
+        primary: { label: "About our clinic", page: "about" },
+        secondary: { label: "Call Our Clinic", tel: true },
+      },
+      {
+        no: "No. 03", topic: "The Team", masthead: "Four.",
+        line: "Four dentists. General, cosmetic, surgical and implant care under one roof, with every option explained.",
+        caption: "Pictured — a treatment consultation",
+        primary: { label: "Explore Our Services", page: "home", hash: "services" },
+        secondary: { label: "Meet the team", page: "team" },
+      },
+      {
+        no: "No. 04", topic: "Every Visit", masthead: "Clean.",
+        line: "Rooms sanitized between patients. Instruments sterilized. Disposables used wherever possible.",
+        caption: "Pictured — one of our treatment rooms",
+        primary: { label: "Request an Appointment", page: "contact", hash: "inquiry" },
+        secondary: { label: "Office policies", page: "about" },
+      },
+      {
+        no: "No. 05", topic: "Your Schedule", masthead: "Saturdays.",
+        line: "Open Saturdays, 9 am – 5 pm. Most insurance plans and the Canada Dental Care Plan accepted.",
+        caption: "Pictured — our front desk",
+        primary: { label: "Request an Appointment", page: "contact", hash: "inquiry" },
+        secondary: { label: "Canada Dental Care Plan", page: "cdcp" },
+      },
+    ],
+  },
+  zh: {
+    kicker: "Dr. Joyce Wu Dental · Kerrisdale",
+    h1: ["用心呵護每一個笑容，", "從溫哥華 Kerrisdale 開始。"],
+    issue: "5763 Balsam St · 溫哥華",
+    slides: [
+      {
+        no: "第 02 期", topic: "診所環境", masthead: "安靜",
+        line: "位於溫哥華 Kerrisdale 核心地段，明亮安靜的候診空間。",
+        caption: "圖：診所候診區",
+        primary: { label: "關於我們的診所", page: "about" },
+        secondary: { label: "致電診所", tel: true },
+      },
+      {
+        no: "第 03 期", topic: "醫師團隊", masthead: "四位牙醫",
+        line: "一般、美容、手術及植牙治療，同一診所完成，並詳細說明每一個治療選擇。",
+        caption: "圖：治療諮詢",
+        primary: { label: "了解牙科服務", page: "home", hash: "services" },
+        secondary: { label: "認識團隊", page: "team" },
+      },
+      {
+        no: "第 04 期", topic: "每次看診", masthead: "潔淨",
+        line: "治療室於患者之間徹底消毒，器械經嚴格消毒處理，並盡可能使用一次性物料。",
+        caption: "圖：診所治療室",
+        primary: { label: "預約諮詢", page: "contact", hash: "inquiry" },
+        secondary: { label: "診所政策", page: "about" },
+      },
+      {
+        no: "第 05 期", topic: "看診時間", masthead: "週六看診",
+        line: "星期六上午9時至下午5時營業。接受大多數保險計劃及加拿大牙科護理計劃。",
+        caption: "圖：診所接待處",
+        primary: { label: "預約諮詢", page: "contact", hash: "inquiry" },
+        secondary: { label: "加拿大牙科護理計劃", page: "cdcp" },
+      },
+    ],
+  },
+};
