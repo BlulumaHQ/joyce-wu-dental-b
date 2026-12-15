@@ -11,11 +11,14 @@ vi.mock("@tanstack/react-router", () => ({
 afterEach(cleanup);
 
 describe("Patient navigation", () => {
-  it("does not select or expand a service before patient interaction", () => {
+  it("opens on General dentistry with exactly one service panel shown", () => {
     render(<DentalServiceFinder lang="en" />);
+    const c = PATIENT_INTERACTIONS.en.finder;
     expect(screen.getAllByRole("tab")).toHaveLength(4);
-    expect(screen.getAllByRole("tab").filter((tab) => tab.getAttribute("aria-selected") === "true")).toHaveLength(0);
-    expect(screen.queryByRole("tabpanel")).not.toBeInTheDocument();
+    const selected = screen.getAllByRole("tab").filter((tab) => tab.getAttribute("aria-selected") === "true");
+    expect(selected).toHaveLength(1);
+    expect(selected[0]).toHaveAccessibleName(c.options.general.label);
+    expect(screen.getAllByRole("tabpanel")).toHaveLength(1);
   });
 
   const paths = {
