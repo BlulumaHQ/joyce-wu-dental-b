@@ -7,9 +7,9 @@ import { buttonStyles } from "@/components/site/Button";
 import { HOME_HERO, META, type HeroCover, type HeroCta } from "@/content/pages";
 import { CLINIC, routeTo, UI, type Lang } from "@/content/site";
 
-// header = 44px utility bar + 92px main bar
+// header = 44px utility bar + 92px main bar (80px on phones)
 const HERO_H =
-  "h-[max(460px,min(560px,calc(100svh-256px)))] md:h-[min(72svh,660px)] lg:h-[max(520px,min(80svh,750px,calc(100svh-226px)))]";
+  "h-[max(440px,min(560px,calc(100svh-244px)))] md:h-[min(70svh,640px)] lg:h-[max(460px,min(80svh,750px,calc(100svh-200px)))]";
 
 function Cta({ cta, lang, primary }: { cta: HeroCta; lang: Lang; primary?: boolean }) {
   const cls = buttonStyles({ variant: primary ? "champagne" : "ghostDark", size: "lg" });
