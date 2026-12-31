@@ -66,7 +66,7 @@ export const META: Record<PageKey, Record<Lang, Meta>> = {
       title: "Dr. Joyce Wu Dental Kerrisdale | Dentist on Balsam St, Vancouver",
       description:
         "General, cosmetic, surgical and implant dentistry at Dr. Joyce Wu Dental Kerrisdale, 5763 Balsam St, Vancouver. Call +1 604-263-1878 to arrange your visit.",
-      h1: "Thoughtful Dental Care in the Heart of Kerrisdale.",
+      h1: "Your neighbourhood dentist on Balsam St.",
       intro:
         "Discover general, cosmetic, surgical, and implant dentistry at Dr. Joyce Wu Dental Kerrisdale in Vancouver. Explore our services and contact our team to arrange your visit.",
     },
@@ -74,7 +74,7 @@ export const META: Record<PageKey, Record<Lang, Meta>> = {
       title: "Dr. Joyce Wu Dental Kerrisdale｜溫哥華 Kerrisdale 牙科診所",
       description:
         "Dr. Joyce Wu Dental Kerrisdale 位於溫哥華 5763 Balsam St，提供一般牙科、美容牙科、牙科手術及植牙服務。歡迎致電 604-263-1878 安排看診。",
-      h1: "用心呵護每一個笑容，從溫哥華 Kerrisdale 開始。",
+      h1: "Balsam 街上，您的社區牙醫",
       intro:
         "Dr. Joyce Wu Dental Kerrisdale 提供一般牙科、美容牙科、牙科手術及植牙服務。了解我們的診所與治療項目，歡迎聯絡團隊安排看診。",
     },
@@ -698,76 +698,56 @@ export const CDCP_DETAILS = {
   },
 };
 
-// Homepage hero (editorial cover). Slide 1 restates META.home h1; facts restate the source site only.
+// Homepage hero: three photo slides. Slide 1 title = META.home h1. Facts restate the source site only.
 export type HeroCta = { label: string; page: PageKey; hash?: string } | { label: string; tel: true };
-export type HeroCover = { no: string; topic: string; masthead: string; line: string; caption: string; primary: HeroCta; secondary: HeroCta };
+export type HeroSlideCopy = { eyebrow: string; title: string[]; body: string; primary: HeroCta; secondary: HeroCta };
 
-export const HOME_HERO: Record<Lang, { kicker: string; h1: [string, string]; issue: string; slides: HeroCover[] }> = {
+export const HOME_HERO: Record<Lang, { slides: HeroSlideCopy[] }> = {
   en: {
-    kicker: "Dr. Joyce Wu Dental · Kerrisdale",
-    h1: ["Thoughtful dental care in the heart of", "Kerrisdale."],
-    issue: "5763 Balsam St · Vancouver",
     slides: [
       {
-        no: "No. 02", topic: "The Room", masthead: "Calm.",
-        line: "A bright, quiet office on Balsam Street, in the heart of Kerrisdale.",
-        caption: "Pictured — our patient waiting area",
-        primary: { label: "About our clinic", page: "about" },
+        eyebrow: "Dentist · Kerrisdale, Vancouver",
+        title: ["Your neighbourhood", "dentist on Balsam St."],
+        body: "General, cosmetic, surgical and implant care from a team of four dentists in Kerrisdale.",
+        primary: { label: "Request an Appointment", page: "contact", hash: "inquiry" },
         secondary: { label: "Call Our Clinic", tel: true },
       },
       {
-        no: "No. 03", topic: "The Team", masthead: "Four.",
-        line: "Four dentists. General, cosmetic, surgical and implant care under one roof, with every option explained.",
-        caption: "Pictured — a treatment consultation",
+        eyebrow: "Your treatment",
+        title: ["Know your options", "before you decide."],
+        body: "We take the time to go through each treatment choice with you, from a filling to an implant.",
         primary: { label: "Explore Our Services", page: "home", hash: "services" },
         secondary: { label: "Meet the team", page: "team" },
       },
       {
-        no: "No. 04", topic: "Every Visit", masthead: "Clean.",
-        line: "Rooms sanitized between patients. Instruments sterilized. Disposables used wherever possible.",
-        caption: "Pictured — one of our treatment rooms",
-        primary: { label: "Request an Appointment", page: "contact", hash: "inquiry" },
-        secondary: { label: "Office policies", page: "about" },
-      },
-      {
-        no: "No. 05", topic: "Your Schedule", masthead: "Saturdays.",
-        line: "Open Saturdays, 9 am – 5 pm. Most insurance plans and the Canada Dental Care Plan accepted.",
-        caption: "Pictured — our front desk",
+        eyebrow: "Your visit",
+        title: ["A bright, quiet place", "to be looked after."],
+        body: "Rooms are sanitized between patients. Open Saturdays, 9 am – 5 pm, with most insurance plans and the CDCP accepted.",
         primary: { label: "Request an Appointment", page: "contact", hash: "inquiry" },
         secondary: { label: "Canada Dental Care Plan", page: "cdcp" },
       },
     ],
   },
   zh: {
-    kicker: "Dr. Joyce Wu Dental · Kerrisdale",
-    h1: ["用心呵護每一個笑容，", "從溫哥華 Kerrisdale 開始。"],
-    issue: "5763 Balsam St · 溫哥華",
     slides: [
       {
-        no: "第 02 期", topic: "診所環境", masthead: "安靜",
-        line: "位於溫哥華 Kerrisdale 核心地段，明亮安靜的候診空間。",
-        caption: "圖：診所候診區",
-        primary: { label: "關於我們的診所", page: "about" },
+        eyebrow: "牙科診所 · 溫哥華 Kerrisdale",
+        title: ["Balsam 街上，", "您的社區牙醫"],
+        body: "四位牙醫，在 Kerrisdale 為您提供一般、美容、手術及植牙治療。",
+        primary: { label: "預約諮詢", page: "contact", hash: "inquiry" },
         secondary: { label: "致電診所", tel: true },
       },
       {
-        no: "第 03 期", topic: "醫師團隊", masthead: "四位牙醫",
-        line: "一般、美容、手術及植牙治療，同一診所完成，並詳細說明每一個治療選擇。",
-        caption: "圖：治療諮詢",
+        eyebrow: "您的治療",
+        title: ["先了解選擇，", "再決定治療"],
+        body: "從補牙到植牙，我們會花時間說明每一個治療選擇。",
         primary: { label: "了解牙科服務", page: "home", hash: "services" },
         secondary: { label: "認識團隊", page: "team" },
       },
       {
-        no: "第 04 期", topic: "每次看診", masthead: "潔淨",
-        line: "治療室於患者之間徹底消毒，器械經嚴格消毒處理，並盡可能使用一次性物料。",
-        caption: "圖：診所治療室",
-        primary: { label: "預約諮詢", page: "contact", hash: "inquiry" },
-        secondary: { label: "診所政策", page: "about" },
-      },
-      {
-        no: "第 05 期", topic: "看診時間", masthead: "週六看診",
-        line: "星期六上午9時至下午5時營業。接受大多數保險計劃及加拿大牙科護理計劃。",
-        caption: "圖：診所接待處",
+        eyebrow: "您的看診",
+        title: ["明亮安靜，", "安心看診"],
+        body: "治療室於患者之間徹底消毒。星期六上午9時至下午5時營業，接受大多數保險及 CDCP。",
         primary: { label: "預約諮詢", page: "contact", hash: "inquiry" },
         secondary: { label: "加拿大牙科護理計劃", page: "cdcp" },
       },

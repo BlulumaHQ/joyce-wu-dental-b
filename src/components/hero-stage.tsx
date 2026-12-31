@@ -13,6 +13,8 @@ export type HeroSlide = {
   kind: "designed" | "photo";
   src?: string;
   alt?: string;
+  photoPos?: string; // object-position classes; keep faces clear of the text
+  photoArea?: string; // classes for the box the photo fills (default: whole hero)
   reveal: Reveal;
   textFx: TextFx;
   canvas?: Canvas;
@@ -22,6 +24,7 @@ export type HeroSlide = {
 type Props = {
   slides: HeroSlide[];
   className?: string;
+  overlayClassName?: string; // responsive tint classes, used instead of overlay
   overlay?: string; // tint over photos so text passes contrast
   designedBg?: string;
   canvasColor?: string;
@@ -119,7 +122,7 @@ function DesignedBg({ mode, color, bg, active }: { mode: Canvas; color: string; 
 /* ---------- photo layer, split into strips for shutter/slice reveals ---------- */
 function PhotoLayer({ slide, strips, dir }: { slide: HeroSlide; strips: number; dir: "v" | "h" }) {
   if (strips <= 1)
-    return <img data-photo src={slide.src} alt={slide.alt ?? ""} className="absolute inset-0 h-full w-full object-cover object-[65%_center]" />;
+    return <img data-photo src={slide.src} alt={slide.alt ?? ""} className={`absolute inset-0 h-full w-full object-cover ${slide.photoPos ?? "object-[65%_center]"}`} />;
   return (
     <div className="absolute inset-0">
       {Array.from({ length: strips }).map((_, i) => (
@@ -137,7 +140,7 @@ function PhotoLayer({ slide, strips, dir }: { slide: HeroSlide; strips: number; 
             data-photo
             src={slide.src}
             alt={i === 0 ? (slide.alt ?? "") : ""}
-            className="absolute max-w-none object-cover object-[65%_center]"
+            className={`absolute max-w-none object-cover ${slide.photoPos ?? "object-[65%_center]"}`}
             style={
               dir === "v"
                 ? { width: `${strips * 100}%`, height: "100%", left: `${-i * 100}%`, top: 0 }
@@ -151,7 +154,7 @@ function PhotoLayer({ slide, strips, dir }: { slide: HeroSlide; strips: number; 
 }
 
 export function HeroStage({
-  slides, className = "", overlay = "rgba(0,0,0,.5)", designedBg = "#111", canvasColor = "#fff",
+  slides, className = "", overlayClassName, overlay = "rgba(0,0,0,.5)", designedBg = "#111", canvasColor = "#fff",
   accent = "#fff", aside, intervalMs = 7000, track = "rgba(255,255,255,.35)",
 }: Props) {
   const [cur, setCur] = useState(0);
@@ -246,8 +249,10 @@ export function HeroStage({
             <DesignedBg mode={s.canvas ?? "none"} color={canvasColor} bg={designedBg} active={i === cur} />
           ) : (
             <>
-              <PhotoLayer slide={s} strips={s.reveal === "shutters" ? 8 : s.reveal === "slices" ? 6 : 1} dir={s.reveal === "slices" ? "h" : "v"} />
-              <div className="pointer-events-none absolute inset-0" style={{ background: overlay }} />
+              <div className={`absolute overflow-hidden ${s.photoArea ?? "inset-0"}`}>
+                <PhotoLayer slide={s} strips={s.reveal === "shutters" ? 8 : s.reveal === "slices" ? 6 : 1} dir={s.reveal === "slices" ? "h" : "v"} />
+              </div>
+              <div className={`pointer-events-none absolute inset-0 ${overlayClassName ?? ""}`} style={overlayClassName ? undefined : { background: overlay }} />
             </>
           )}
         </div>
